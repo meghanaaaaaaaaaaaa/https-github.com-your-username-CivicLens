@@ -1,0 +1,768 @@
+<!-- analytics.html -->
+<!-- PART 1 -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicLens | Analytics Dashboard</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Chart JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/analytics.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- ================= Sidebar ================= -->
+
+        <aside class="sidebar">
+
+           <div class="logo">
+
+            <img src="assets/logo.png.jpeg"
+                 alt="CivicLens Logo">
+
+
+        </div>
+
+            <ul class="menu">
+
+                <li>
+
+                    <a href="dashboard.html">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        <span>Dashboard</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="complaints.html">
+
+                        <i class="fa-solid fa-file-circle-exclamation"></i>
+
+                        <span>Complaints</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="heatmap.html">
+
+                        <i class="fa-solid fa-map-location-dot"></i>
+
+                        <span>Heatmap</span>
+
+                    </a>
+
+                </li>
+
+                <li class="active">
+
+                    <a href="analytics.html">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        <span>Analytics</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="profile.html">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <span>Profile</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="settings.html">
+
+                        <i class="fa-solid fa-gear"></i>
+
+                        <span>Settings</span>
+
+                    </a>
+
+                </li>
+
+                <li class="logout-item">
+
+                    <a href="index.html">
+
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                        <span>Logout</span>
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <!-- ================= Main ================= -->
+
+        <main class="main-content">
+
+            <!-- Header -->
+
+            <header class="top-header">
+
+                <div class="header-left">
+
+                    <h1>Analytics Dashboard</h1>
+
+                    <p>
+
+                        AI powered analytics and complaint trends.
+
+                    </p>
+
+                </div>
+
+              
+
+            </header>
+
+            <!-- Banner -->
+
+            <section class="welcome-banner">
+
+                <div>
+
+                    <h2>AI Complaint Analytics</h2>
+
+                    <p>
+
+                        Analyze complaint trends,
+                        department performance,
+                        complaint categories,
+                        AI predictions,
+                        and city-wide civic insights.
+
+                    </p>
+
+                </div>
+
+                <div class="banner-icon">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                </div>
+
+            </section>
+
+            <!-- KPI Cards -->
+
+            <section class="analytics-cards">
+
+                <div class="analytics-card">
+
+                    <i class="fa-solid fa-file-circle-exclamation"></i>
+
+                    <div>
+
+                        <h2 id="totalComplaints">1,284</h2>
+
+                        <p>Total Complaints</p>
+
+                    </div>
+
+                </div>
+
+                <div class="analytics-card">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <h2 id="resolvedCases">918</h2>
+
+                        <p>Resolved</p>
+
+                    </div>
+
+                </div>
+
+                <div class="analytics-card">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <div>
+
+                        <h2 id="pendingCases">366</h2>
+
+                        <p>Pending</p>
+
+                    </div>
+
+                </div>
+
+                <div class="analytics-card">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                    <div>
+
+                        <h2 id="aiAccuracy">94%</h2>
+
+                        <p>Demo Model Score (Simulated)</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Filters -->
+
+            <section class="filter-card">
+
+                <div class="filter-group">
+
+                    <label>Category</label>
+
+                    <select id="categoryFilter">
+
+                        <option>All</option>
+
+                        <option>Road Damage</option>
+
+                        <option>Garbage</option>
+
+                        <option>Water Supply</option>
+
+                        <option>Drainage</option>
+
+                        <option>Street Light</option>
+
+                        <option>Electricity</option>
+
+                        <option>Traffic</option>
+
+                        <option>Sewage</option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label>Area</label>
+
+                    <select id="areaFilter">
+
+                        <option>Entire City</option>
+
+                        <option>Kukatpally</option>
+
+                        <option>Miyapur</option>
+
+                        <option>Ameerpet</option>
+
+                        <option>Gachibowli</option>
+
+                        <option>Secunderabad</option>
+
+                        <option>Madhapur</option>
+
+                        <option>Banjara Hills</option>
+
+                        <option>Dilsukhnagar</option>
+
+                        <option>LB Nagar</option>
+
+                        <option>Kondapur</option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label>Year</label>
+
+                    <select id="yearFilter">
+
+                        <option>2026</option>
+
+                        <option>2025</option>
+
+                        <option>2024</option>
+
+                    </select>
+
+                </div>
+
+                <button id="applyAnalytics">
+
+                    <i class="fa-solid fa-filter"></i>
+
+                    Apply
+
+                </button>
+
+            </section>
+
+            <!-- Continue in Part 2 -->
+                         <!-- ============================= -->
+            <!-- Charts Section -->
+            <!-- ============================= -->
+
+            <section class="charts-grid">
+
+                <!-- Monthly Trend -->
+
+                <div class="chart-card">
+
+                    <div class="card-header">
+
+                        <h3>
+
+                            <i class="fa-solid fa-chart-line"></i>
+
+                            Monthly Complaint Trend
+
+                        </h3>
+
+                    </div>
+
+                    <canvas id="trendChart"></canvas>
+
+                </div>
+
+                <!-- Category Distribution -->
+
+                <div class="chart-card">
+
+                    <div class="card-header">
+
+                        <h3>
+
+                            <i class="fa-solid fa-chart-pie"></i>
+
+                            Complaint Categories
+
+                        </h3>
+
+                    </div>
+
+                    <canvas id="categoryChart"></canvas>
+
+                </div>
+
+            </section>
+
+            <!-- ============================= -->
+            <!-- Second Row -->
+            <!-- ============================= -->
+
+            <section class="charts-grid">
+
+                <!-- Department Performance -->
+
+                <div class="chart-card">
+
+                    <div class="card-header">
+
+                        <h3>
+
+                            <i class="fa-solid fa-building"></i>
+
+                            Department Performance
+
+                        </h3>
+
+                    </div>
+
+                    <canvas id="departmentChart"></canvas>
+
+                </div>
+
+                <!-- AI Prediction -->
+
+                <div class="prediction-card">
+
+                    <div class="card-header">
+
+                        <h3>
+
+                            <i class="fa-solid fa-brain"></i>
+
+                            Demo AI Predictions (Simulated)
+
+                        </h3>
+
+                    </div>
+
+                    <div class="prediction-content" id="predictionContent">
+
+                        <div class="prediction-item">
+
+                            <h4>Road Complaints</h4>
+
+                            <p>
+
+                                Expected to increase by
+
+                                <strong>14%</strong>
+
+                                during the coming week.
+
+                            </p>
+
+                        </div>
+
+                        <div class="prediction-item">
+
+                            <h4>Garbage Collection</h4>
+
+                            <p>
+
+                                Complaint frequency expected to
+
+                                reduce after scheduled cleaning.
+
+                            </p>
+
+                        </div>
+
+                        <div class="prediction-item">
+
+                            <h4>Water Supply</h4>
+
+                            <p>
+
+                                Increased complaints predicted
+
+                                around Gachibowli.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ============================= -->
+            <!-- Bottom Section -->
+            <!-- ============================= -->
+
+            <section class="bottom-grid">
+
+                <!-- Top Areas -->
+
+                <div class="table-card">
+
+                    <div class="card-header">
+
+                        <h3>
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Top Complaint Areas
+
+                        </h3>
+
+                    </div>
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Area</th>
+
+                                <th>Complaints</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="areaTable">
+
+                            <tr>
+
+                                <td>Kukatpally</td>
+
+                                <td>248</td>
+
+                                <td>
+
+                                    <span class="priority high">
+
+                                        High
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Miyapur</td>
+
+                                <td>176</td>
+
+                                <td>
+
+                                    <span class="priority medium">
+
+                                        Medium
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Ameerpet</td>
+
+                                <td>142</td>
+
+                                <td>
+
+                                    <span class="priority high">
+
+                                        High
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Secunderabad</td>
+
+                                <td>96</td>
+
+                                <td>
+
+                                    <span class="priority low">
+
+                                        Low
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- AI Summary -->
+
+                <div class="summary-card">
+
+                    <div class="card-header">
+
+                        <h3>
+
+                            <i class="fa-solid fa-lightbulb"></i>
+
+                            Demo Summary Insights
+
+                        </h3>
+
+                    </div>
+
+                    <ul class="summary-list" id="aiSummaryList">
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            71% of complaints resolved successfully.
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Road issues remain the highest complaint category.
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Average response time improved by 18%.
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            AI detected three emerging hotspot regions.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </section>
+
+            <!-- Continue in Part 3 -->
+                         <!-- ============================= -->
+            <!-- Bottom Insights -->
+            <!-- ============================= -->
+
+            <section class="recommendation-section">
+
+                <div class="recommendation-card">
+
+                    <div class="card-header">
+
+                        <h3>
+
+                            <i class="fa-solid fa-list-check"></i>
+
+                            Recommended Actions
+
+                        </h3>
+
+                    </div>
+
+                    <div class="recommendation-list" id="recommendedActionsList">
+
+                        <div class="recommendation-item">
+
+                            <i class="fa-solid fa-road"></i>
+
+                            <div>
+
+                                <h4>Road Maintenance</h4>
+
+                                <p>
+                                    Deploy repair teams to Kukatpally and
+                                    Miyapur within the next 24 hours.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="recommendation-item">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                            <div>
+
+                                <h4>Garbage Collection</h4>
+
+                                <p>
+                                    Increase garbage pickup frequency in
+                                    high-density residential zones.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="recommendation-item">
+
+                            <i class="fa-solid fa-droplet"></i>
+
+                            <div>
+
+                                <h4>Water Supply</h4>
+
+                                <p>
+                                    Inspect leakage reports from
+                                    Gachibowli before escalation.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="recommendation-item">
+
+                            <i class="fa-solid fa-lightbulb"></i>
+
+                            <div>
+
+                                <h4>Street Lights</h4>
+
+                                <p>
+                                    Schedule preventive maintenance in
+                                    Secunderabad and nearby areas.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- =============================
+         Notification Panel
+    ============================== -->
+
+
+    <!-- =============================
+         JavaScript
+    ============================== -->
+
+
+    <script src="js/common.js"></script>
+    <script src="js/analytics.js"></script>
+
+</body>
+
+</html>

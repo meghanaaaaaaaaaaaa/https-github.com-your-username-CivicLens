@@ -1,0 +1,578 @@
+/* ==========================================
+   profile.css
+   PART 1
+   ========================================== */
+
+/* ==========================================
+   Welcome Banner
+   ========================================== */
+
+.welcome-banner{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+
+    color:#fff;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    margin-bottom:28px;
+
+}
+
+.welcome-banner h2{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.welcome-banner p{
+
+    max-width:650px;
+
+    line-height:1.7;
+
+    opacity:.95;
+
+}
+
+.banner-icon{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.15);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.banner-icon i{
+
+    font-size:40px;
+
+}
+
+/* ==========================================
+   Profile Section
+   ========================================== */
+
+.profile-details{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/* ==========================================
+   Information Card
+   ========================================== */
+
+.info-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:28px;
+
+    box-shadow:0 8px 25px rgba(15,23,42,.08);
+
+}
+
+.info-card h3{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:#2563eb;
+
+    margin-bottom:25px;
+
+    font-size:22px;
+
+}
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+
+}
+
+.info-item{
+
+    background:#f8fafc;
+
+    border:1px solid #e2e8f0;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    transition:.3s;
+
+}
+
+.info-item:hover{
+
+    transform:translateY(-3px);
+
+    border-color:#3b82f6;
+
+    box-shadow:0 6px 18px rgba(59,130,246,.15);
+
+}
+
+.info-item label{
+
+    display:block;
+
+    color:#64748b;
+
+    font-size:13px;
+
+    margin-bottom:8px;
+
+}
+
+.info-item p{
+
+    color:#0f172a;
+
+    font-size:16px;
+
+    font-weight:600;
+
+}
+
+.active-status{
+
+    color:#16a34a !important;
+
+    font-weight:700;
+
+}
+
+/* ==========================================
+   Statistics Cards
+   ========================================== */
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+}
+
+.stat-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:28px;
+
+    text-align:center;
+
+    box-shadow:0 8px 22px rgba(15,23,42,.08);
+
+    transition:.3s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.stat-card i{
+
+    font-size:34px;
+
+    color:#2563eb;
+
+    margin-bottom:16px;
+
+}
+
+.stat-card h2{
+
+    font-size:30px;
+
+    color:#0f172a;
+
+    margin-bottom:8px;
+
+}
+
+.stat-card p{
+
+    color:#64748b;
+
+}
+/* ==========================================
+   profile.css
+   PART 2
+   ========================================== */
+
+/* ==========================================
+   Action Buttons
+   ========================================== */
+
+.profile-actions{
+
+    display:flex;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+}
+
+.profile-actions button{
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    padding:14px 24px;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:.3s ease;
+
+}
+
+.profile-actions button i{
+
+    margin-right:8px;
+
+}
+
+.edit-btn{
+
+    background:#2563eb;
+
+    color:#fff;
+
+}
+
+.edit-btn:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-3px);
+
+}
+
+.password-btn{
+
+    background:#0ea5e9;
+
+    color:#fff;
+
+}
+
+.password-btn:hover{
+
+    background:#0284c7;
+
+    transform:translateY(-3px);
+
+}
+
+.logout-btn{
+
+    background:#ef4444;
+
+    color:#fff;
+
+}
+
+.logout-btn:hover{
+
+    background:#dc2626;
+
+    transform:translateY(-3px);
+
+}
+
+/* ==========================================
+   Notification Panel
+   ========================================== */
+
+.notification-panel{
+
+    position:fixed;
+
+    top:0;
+
+    right:-380px;
+
+    width:360px;
+
+    height:100vh;
+
+    background:#fff;
+
+    box-shadow:-8px 0 30px rgba(15,23,42,.15);
+
+    transition:.35s;
+
+    z-index:9999;
+
+    overflow-y:auto;
+
+    visibility:hidden;
+
+    pointer-events:none;
+
+}
+
+.notification-panel.show{
+
+    right:0;
+
+    visibility:visible;
+
+    pointer-events:auto;
+
+}
+
+.notification-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px;
+
+    border-bottom:1px solid #e5e7eb;
+
+}
+
+.notification-header h3{
+
+    color:#0f172a;
+
+}
+
+.notification-header button{
+
+    border:none;
+
+    background:none;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+}
+
+.notification-list{
+
+    padding:18px;
+
+}
+
+.notification-item{
+
+    display:flex;
+
+    gap:15px;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    background:#f8fafc;
+
+    margin-bottom:16px;
+
+}
+
+.notification-item i{
+
+    font-size:20px;
+
+    color:#2563eb;
+
+    margin-top:2px;
+
+}
+
+.notification-item h4{
+
+    color:#0f172a;
+
+    margin-bottom:6px;
+
+}
+
+.notification-item p{
+
+    color:#64748b;
+
+    font-size:14px;
+
+    line-height:1.6;
+
+}
+
+.notification-item small{
+
+    display:block;
+
+    margin-top:8px;
+
+    color:#94a3b8;
+
+}
+
+/* ==========================================
+   Responsive
+   ========================================== */
+
+@media(max-width:992px){
+
+    .welcome-banner{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:20px;
+
+    }
+
+    .stats-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .profile-actions{
+
+        flex-direction:column;
+
+    }
+
+    .profile-actions button{
+
+        width:100%;
+
+    }
+
+    .stats-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .info-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .notification-panel{
+
+        width:100%;
+
+        right:-100%;
+
+    }
+
+    .notification-panel.show{
+
+        right:0;
+
+    }
+
+}
+
+@media(max-width:576px){
+
+    .welcome-banner{
+
+        padding:22px;
+
+    }
+
+    .welcome-banner h2{
+
+        font-size:24px;
+
+    }
+
+    .banner-icon{
+
+        width:70px;
+
+        height:70px;
+
+    }
+
+    .banner-icon i{
+
+        font-size:30px;
+
+    }
+
+    .info-card{
+
+        padding:20px;
+
+    }
+
+    .stat-card{
+
+        padding:20px;
+
+    }
+
+}

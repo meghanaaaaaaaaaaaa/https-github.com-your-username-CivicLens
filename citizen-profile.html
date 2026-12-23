@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicLens | Citizen Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="assets/logo.png.jpeg" alt="CivicLens Logo">
+            </div>
+            <ul class="menu">
+                <li>
+                    <a href="user-dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="my-complaints.html">
+                        <i class="fa-solid fa-file-circle-exclamation"></i>
+                        <span>My Complaints</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="submit-complaint.html">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Submit Complaint</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="citizen-profile.html">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="logout-item">
+                    <a href="index.html">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1>My Profile</h1>
+                    <p>View and manage your citizen account and locality details.</p>
+                </div>
+            </header>
+
+            <section class="welcome-banner">
+                <div>
+                    <h2>Citizen Profile Information</h2>
+                    <p>Keep your contact details updated so city officers can notify you about complaint resolutions.</p>
+                </div>
+                <div class="banner-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </section>
+
+            <section class="profile-details">
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-id-card"></i> Personal Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Citizen Name</label>
+                            <p id="citName">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Email</label>
+                            <p id="citEmail">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Phone Number</label>
+                            <p id="citPhone">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Locality / Area</label>
+                            <p id="citArea">-</p>
+                        </div>
+                        <div class="info-item">
+                            <label>City</label>
+                            <p id="citCity">Hyderabad</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Address</label>
+                            <p id="citAddress">-</p>
+                        </div>
+                    </div>
+                    <div class="info-item" style="margin-top:16px;">
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                            <input type="checkbox" id="citEmailNotifications">
+                            <span>Email me when my complaint is updated</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fa-solid fa-file-circle-exclamation"></i>
+                        <h2 id="citTotal">0</h2>
+                        <p>Total Submitted</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                        <h2 id="citPending">0</h2>
+                        <p>Pending</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-spinner"></i>
+                        <h2 id="citInProgress">0</h2>
+                        <p>In Progress</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <h2 id="citResolved">0</h2>
+                        <p>Resolved</p>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button type="button" class="edit-btn" id="editCitizenBtn">
+                        <i class="fa-solid fa-pen"></i> Edit Profile
+                    </button>
+                    <button type="button" class="password-btn" id="passwordCitizenBtn">
+                        <i class="fa-solid fa-key"></i> Change Password
+                    </button>
+                    <button type="button" class="logout-btn" id="logoutCitizenBtn">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/citizen-profile.js"></script>
+</body>
+
+</html>

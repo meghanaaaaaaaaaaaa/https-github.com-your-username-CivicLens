@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicLens | Smart Civic Issue Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-wrapper">
+        <!-- Left Brand Panel -->
+        <section class="auth-brand">
+            <div>
+                <div class="auth-brand-logo">
+                    <img src="assets/logo.png.jpeg" alt="CivicLens Logo">
+                </div>
+                <div class="auth-brand-content">
+                    <h1>Smart Civic Issue Management System</h1>
+                    <p>
+                        Connecting Hyderabad citizens and municipal officers on one unified platform for faster civic issue reporting, transparent tracking, and hotspot analytics.
+                    </p>
+                    <div class="auth-features">
+                        <div class="auth-feature-item">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Report civic issues with photo evidence &amp; location</span>
+                        </div>
+                        <div class="auth-feature-item">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            <span>Real-time complaint status &amp; officer remarks tracking</span>
+                        </div>
+                        <div class="auth-feature-item">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span>Interactive Hyderabad hotspot heatmap &amp; analytics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-brand-footer">
+                &copy; 2026 CivicLens &bull; Smart City Governance Portal
+            </div>
+        </section>
+
+        <!-- Right Auth Form Panel -->
+        <section class="auth-form-panel">
+            <div class="role-tabs" role="tablist">
+                <button type="button" class="role-tab active" data-role="citizen" id="citizenTab">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Citizen Portal</span>
+                </button>
+                <button type="button" class="role-tab" data-role="officer" id="officerTab">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Officer Portal</span>
+                </button>
+            </div>
+
+            <div class="mode-header">
+                <h2 id="authHeading">Citizen Login</h2>
+                <button type="button" class="mode-switch-btn" id="toggleAuthMode">
+                    Create New Account
+                </button>
+            </div>
+
+            <div class="auth-error" id="authError"></div>
+
+            <form class="auth-form" id="authForm" novalidate>
+                <div id="registerFields" class="hidden">
+                    <div class="auth-field mb-10">
+                        <label for="authName">Full Name</label>
+                        <input type="text" id="authName" placeholder="Enter your full name">
+                    </div>
+
+                    <div class="auth-row mb-10">
+                        <div class="auth-field">
+                            <label for="authPhone">Phone Number</label>
+                            <input type="text" id="authPhone" placeholder="+91 9876543210">
+                        </div>
+                        <div class="auth-field" id="citizenAreaField">
+                            <label for="authArea">Area (Hyderabad)</label>
+                            <select id="authArea"></select>
+                        </div>
+                        <div class="auth-field hidden" id="officerDeptField">
+                            <label for="authDept">Department</label>
+                            <select id="authDept"></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="authEmail">Email Address</label>
+                    <input type="email" id="authEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="authPassword">Password</label>
+                    <input type="password" id="authPassword" placeholder="Enter password (min 6 characters)" required>
+                </div>
+
+                <button type="submit" class="auth-submit-btn" id="authSubmitBtn">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span id="authSubmitText">Login to Citizen Dashboard</span>
+                </button>
+            </form>
+
+            <div class="demo-box">
+                <div class="demo-box-top">
+                    <span><i class="fa-solid fa-circle-info"></i> Demo Portal Access</span>
+                    <button type="button" class="demo-fill-btn" id="fillDemoBtn">
+                        Auto-Fill Demo Credentials
+                    </button>
+                </div>
+                <div class="demo-creds" id="demoCredsText">
+                    Citizen: <strong>ananya.sharma@citizen.in</strong> / <strong>citizen123</strong><br>
+                    Officer: <strong>ravikumar@civiclens.gov.in</strong> / <strong>officer123</strong>
+                </div>
+                <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                    <span style="font-size:0.82rem;color:var(--text-light);">Faculty / System Presentation</span>
+                    <a href="general-dashboard.html" style="font-size:0.84rem;font-weight:600;color:var(--primary-light);display:inline-flex;align-items:center;gap:6px;">
+                        <i class="fa-solid fa-chart-pie"></i> General Project Dashboard
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

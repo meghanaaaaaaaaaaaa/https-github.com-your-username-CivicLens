@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicLens | Submit Complaint</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/user-dashboard.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="assets/logo.png.jpeg" alt="CivicLens Logo">
+            </div>
+            <ul class="menu">
+                <li>
+                    <a href="user-dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="my-complaints.html">
+                        <i class="fa-solid fa-file-circle-exclamation"></i>
+                        <span>My Complaints</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="submit-complaint.html">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Submit Complaint</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="citizen-profile.html">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="logout-item">
+                    <a href="index.html">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1>Submit Civic Complaint</h1>
+                    <p>Provide accurate details and photo evidence for quick resolution.</p>
+                </div>
+            </header>
+
+            <section class="welcome-banner">
+                <div>
+                    <h2>Report a Civic Issue</h2>
+                    <p>
+                        Your complaint is instantly routed to the relevant Hyderabad municipal department and tracked in real time.
+                    </p>
+                </div>
+                <div class="banner-icon">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                </div>
+            </section>
+
+            <section class="submit-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-pen-to-square"></i> Complaint Registration Form</h3>
+                </div>
+
+                <form id="complaintForm" novalidate>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="complaintCategory">Complaint Category <span class="req">*</span></label>
+                            <select id="complaintCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Road Damage">Road Damage</option>
+                                <option value="Garbage">Garbage</option>
+                                <option value="Water Supply">Water Supply</option>
+                                <option value="Drainage">Drainage</option>
+                                <option value="Street Light">Street Light</option>
+                                <option value="Electricity">Electricity</option>
+                                <option value="Traffic">Traffic</option>
+                                <option value="Sewage">Sewage</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="complaintDate">Date <span class="req">*</span></label>
+                            <input type="date" id="complaintDate" required>
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="complaintTitle">Complaint Title <span class="req">*</span></label>
+                            <input type="text" id="complaintTitle" placeholder="e.g., Broken street lights near metro pillar 742" maxlength="120" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="complaintLocation">Location / Area <span class="req">*</span></label>
+                            <select id="complaintLocation" required>
+                                <option value="">Select Hyderabad Area</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="complaintLandmark">Landmark <span class="req">*</span></label>
+                            <input type="text" id="complaintLandmark" placeholder="e.g., Opposite Maitrivanam Bus Stop" maxlength="120" required>
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label>Exact Location (GPS / Map Pin)</label>
+                            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;">
+                                <button type="button" class="cl-btn cl-btn-primary" id="useGpsBtn">
+                                    <i class="fa-solid fa-location-crosshairs"></i> Use My Current Location
+                                </button>
+                                <button type="button" class="cl-btn cl-btn-secondary" id="clearGpsBtn" style="display:none;">
+                                    <i class="fa-solid fa-rotate-left"></i> Use Area Estimate
+                                </button>
+                                <span id="coordStatusBadge" style="font-size:0.82rem;padding:5px 10px;border-radius:999px;background:rgba(15,76,129,0.08);color:var(--primary);font-weight:600;">
+                                    Approximate Area Estimate
+                                </span>
+                                <small id="coordReadout" style="color:var(--text-light);"></small>
+                            </div>
+                            <div id="submitMap" style="width:100%;height:240px;border-radius:12px;border:1px solid var(--border);z-index:1;"></div>
+                            <small style="color:var(--text-light);display:block;margin-top:6px;">
+                                Click &ldquo;Use My Current Location&rdquo; for GPS coordinates, or click/drag the pin on the map to adjust the exact spot.
+                            </small>
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="complaintDescription">Complaint Description <span class="req">*</span></label>
+                            <textarea id="complaintDescription" rows="4" placeholder="Describe the civic issue clearly including severity and exact spot..." required></textarea>
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="complaintImage">Upload Complaint Image (JPG, PNG, WebP up to 5 MB)</label>
+                            <div class="upload-dropzone" id="uploadDropzone">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <p><strong>Click to choose an image</strong> or drag and drop here</p>
+                                <small style="color:var(--text-light);">Optional, recommended for faster verification</small>
+                                <input type="file" id="complaintImage" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+                            </div>
+                            <div class="upload-preview-wrap" id="imagePreviewWrap">
+                                <img id="imagePreview" alt="Complaint image preview">
+                                <button type="button" class="remove-img-btn" id="removeImageBtn" title="Remove Image">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="cl-btn cl-btn-secondary" id="cancelComplaintBtn">
+                            <i class="fa-solid fa-xmark"></i> Cancel
+                        </button>
+                        <button type="submit" class="cl-btn cl-btn-primary" id="submitComplaintBtn">
+                            <i class="fa-solid fa-paper-plane"></i> Submit Complaint
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/submit-complaint.js"></script>
+</body>
+
+</html>

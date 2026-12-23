@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicLens | My Complaints</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/user-dashboard.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="assets/logo.png.jpeg" alt="CivicLens Logo">
+            </div>
+            <ul class="menu">
+                <li>
+                    <a href="user-dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="my-complaints.html">
+                        <i class="fa-solid fa-file-circle-exclamation"></i>
+                        <span>My Complaints</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="submit-complaint.html">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Submit Complaint</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="citizen-profile.html">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="logout-item">
+                    <a href="index.html">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1>My Complaints</h1>
+                    <p>Track status updates, officer remarks, and resolution progress.</p>
+                </div>
+            </header>
+
+            <section class="welcome-banner">
+                <div>
+                    <h2>Complaint Tracking Center</h2>
+                    <p>
+                        View all complaints you have submitted, inspect uploaded evidence, and monitor real-time status updates from city officers.
+                    </p>
+                </div>
+                <div class="banner-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+            </section>
+
+            <!-- Filters -->
+            <section class="citizen-filter-card">
+                <div class="filter-group">
+                    <label for="citizenSearch">Search Complaints</label>
+                    <input type="text" id="citizenSearch" placeholder="Search by ID, title, or area...">
+                </div>
+
+                <div class="filter-group">
+                    <label for="citizenCategoryFilter">Category</label>
+                    <select id="citizenCategoryFilter">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="citizenStatusFilter">Status</label>
+                    <select id="citizenStatusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <a href="submit-complaint.html" class="cl-btn cl-btn-primary">
+                    <i class="fa-solid fa-plus"></i> New Complaint
+                </a>
+            </section>
+
+            <!-- Complaint Cards List -->
+            <section class="citizen-complaints-list" id="citizenComplaintsList">
+                <div class="empty-message">Loading complaints...</div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/my-complaints.js"></script>
+</body>
+
+</html>

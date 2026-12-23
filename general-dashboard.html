@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicLens | Smart Civic Issue Management System — Project Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Leaflet & Heatmap -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/general-dashboard.css">
+</head>
+
+<body class="general-dashboard-page">
+
+    <!-- 1. Header & General Overview Navigation -->
+    <header class="gd-header">
+        <div class="gd-header-inner">
+            <a href="#overview" class="gd-brand">
+                <img src="assets/logo.png.jpeg" alt="CivicLens Logo" class="gd-logo">
+                <div>
+                    <span class="gd-project-name">CivicLens</span>
+                    <h1>Smart Civic Issue Management System</h1>
+                </div>
+            </a>
+
+            <nav class="gd-nav" aria-label="General Overview Navigation">
+                <a href="#overview" class="gd-nav-link active">Overview</a>
+                <a href="#categories" class="gd-nav-link">Categories</a>
+                <a href="#geo-analysis" class="gd-nav-link">Map &amp; Hotspots</a>
+                <a href="#recent" class="gd-nav-link">Recent</a>
+                <a href="#analytics" class="gd-nav-link">Analytics</a>
+                <a href="#departments" class="gd-nav-link">Departments</a>
+            </nav>
+
+            <div class="gd-header-actions">
+                <button type="button" class="gd-btn gd-btn-outline" id="refreshOverviewBtn" title="Refresh live data">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>Refresh</span>
+                </button>
+                <a href="index.html" class="gd-btn gd-btn-primary" id="portalActionBtn">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Portal Login</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="gd-main">
+
+        <!-- Presentation Hero Banner -->
+        <section id="overview" class="gd-hero">
+            <div class="gd-hero-text">
+                <span class="gd-badge"><i class="fa-solid fa-city"></i> Live System Overview</span>
+                <h2>Unified Civic Issue Reporting, Tracking &amp; Resolution</h2>
+                <p>
+                    Real-time operational summary of citizen-reported civic issues, automated department routing,
+                    geographical hotspot detection, and municipal resolution progress across Hyderabad.
+                </p>
+            </div>
+            <div class="gd-hero-meta">
+                <div class="gd-live-pill">
+                    <span class="gd-pulse"></span>
+                    <span>Connected to SQLite Live Data</span>
+                </div>
+                <small id="lastUpdatedLabel">Last synced: --</small>
+            </div>
+        </section>
+
+        <!-- 2. Overall Statistics -->
+        <section class="gd-section" aria-labelledby="statsHeading">
+            <div class="gd-section-header">
+                <h2 id="statsHeading"><i class="fa-solid fa-chart-simple"></i> Overall Statistics</h2>
+                <span class="gd-section-sub">System-wide live complaint metrics</span>
+            </div>
+            <div class="gd-stats-grid">
+                <div class="gd-stat-card">
+                    <div class="gd-stat-icon blue"><i class="fa-solid fa-file-circle-exclamation"></i></div>
+                    <div>
+                        <h3 id="statTotal">0</h3>
+                        <p>Total Complaints Received</p>
+                    </div>
+                </div>
+                <div class="gd-stat-card">
+                    <div class="gd-stat-icon amber"><i class="fa-solid fa-hourglass-half"></i></div>
+                    <div>
+                        <h3 id="statPending">0</h3>
+                        <p>Pending Complaints</p>
+                    </div>
+                </div>
+                <div class="gd-stat-card">
+                    <div class="gd-stat-icon indigo"><i class="fa-solid fa-spinner"></i></div>
+                    <div>
+                        <h3 id="statInProgress">0</h3>
+                        <p>Complaints In Progress</p>
+                    </div>
+                </div>
+                <div class="gd-stat-card">
+                    <div class="gd-stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                    <div>
+                        <h3 id="statResolved">0</h3>
+                        <p>Resolved Complaints</p>
+                    </div>
+                </div>
+                <div class="gd-stat-card highlight">
+                    <div class="gd-stat-icon teal"><i class="fa-solid fa-percent"></i></div>
+                    <div>
+                        <h3 id="statResolutionPct">0%</h3>
+                        <p>Resolution Percentage</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Complaint Categories -->
+        <section id="categories" class="gd-section" aria-labelledby="categoriesHeading">
+            <div class="gd-section-header">
+                <div>
+                    <h2 id="categoriesHeading"><i class="fa-solid fa-layer-group"></i> Complaint Categories</h2>
+                    <span class="gd-section-sub">Click a category to filter the map and recent complaints</span>
+                </div>
+                <button type="button" class="gd-btn gd-btn-subtle hidden" id="clearCategoryFilterBtn">
+                    <i class="fa-solid fa-xmark"></i> Show All Categories
+                </button>
+            </div>
+            <div class="gd-categories-grid" id="categoriesGrid">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- 4. Geographical Complaint Analysis -->
+        <section id="geo-analysis" class="gd-section" aria-labelledby="geoHeading">
+            <div class="gd-section-header">
+                <div>
+                    <h2 id="geoHeading"><i class="fa-solid fa-map-location-dot"></i> Geographical Complaint Analysis</h2>
+                    <span class="gd-section-sub">Interactive coordinate markers, area hotspots, and complaint evidence</span>
+                </div>
+                <div class="gd-map-controls">
+                    <button type="button" class="gd-btn gd-btn-outline active" id="toggleMarkersBtn">
+                        <i class="fa-solid fa-location-dot"></i> Markers
+                    </button>
+                    <button type="button" class="gd-btn gd-btn-outline" id="toggleHeatmapBtn">
+                        <i class="fa-solid fa-fire"></i> Hotspot Heatmap
+                    </button>
+                </div>
+            </div>
+
+            <div class="gd-geo-layout">
+                <div class="gd-map-card">
+                    <div id="overviewMap" class="gd-map"></div>
+                    <div class="gd-map-legend">
+                        <span><i class="dot high"></i> High Priority</span>
+                        <span><i class="dot medium"></i> Medium Priority</span>
+                        <span><i class="dot low"></i> Low Priority</span>
+                        <span><i class="dot resolved"></i> Resolved</span>
+                    </div>
+                </div>
+
+                <aside class="gd-geo-sidebar">
+                    <div class="gd-panel" id="selectedMarkerPanel">
+                        <h3><i class="fa-solid fa-crosshairs"></i> Selected Complaint Details</h3>
+                        <div id="markerDetailBody" class="gd-marker-empty">
+                            <i class="fa-solid fa-hand-pointer"></i>
+                            <p>Select any marker on the map to inspect its location, status, remarks, and uploaded photo.</p>
+                        </div>
+                    </div>
+
+                    <div class="gd-panel">
+                        <h3><i class="fa-solid fa-fire-flame-curved"></i> Complaint Hotspots</h3>
+                        <div id="hotspotsList" class="gd-hotspots-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 5. Recent Complaints -->
+        <section id="recent" class="gd-section" aria-labelledby="recentHeading">
+            <div class="gd-section-header">
+                <div>
+                    <h2 id="recentHeading"><i class="fa-solid fa-clock-rotate-left"></i> Recent Complaints</h2>
+                    <span class="gd-section-sub">Latest citizen-submitted complaints (click any row for details &amp; photo)</span>
+                </div>
+                <span class="gd-filter-pill hidden" id="activeFilterBadge"></span>
+            </div>
+            <div class="gd-table-card">
+                <div class="gd-table-wrap">
+                    <table class="gd-table">
+                        <thead>
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Submission Date</th>
+                                <th>Priority</th>
+                                <th>Current Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentComplaintsBody">
+                            <tr><td colspan="6" class="text-center">Loading complaints...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Analytics and Reports -->
+        <section id="analytics" class="gd-section" aria-labelledby="analyticsHeading">
+            <div class="gd-section-header">
+                <h2 id="analyticsHeading"><i class="fa-solid fa-chart-pie"></i> Analytics &amp; Reports</h2>
+                <span class="gd-section-sub">Dynamic visualizations generated from live SQLite records</span>
+            </div>
+            <div class="gd-charts-grid">
+                <div class="gd-chart-card">
+                    <h3>Category-wise Distribution</h3>
+                    <div class="gd-chart-box"><canvas id="categoryChart"></canvas></div>
+                </div>
+                <div class="gd-chart-card">
+                    <h3>Monthly Complaint Trends</h3>
+                    <div class="gd-chart-box"><canvas id="monthlyChart"></canvas></div>
+                </div>
+                <div class="gd-chart-card">
+                    <h3>Pending vs Resolved Complaints</h3>
+                    <div class="gd-chart-box"><canvas id="statusChart"></canvas></div>
+                </div>
+                <div class="gd-chart-card">
+                    <h3>Department-wise Performance (%)</h3>
+                    <div class="gd-chart-box"><canvas id="deptChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Department Overview -->
+        <section id="departments" class="gd-section" aria-labelledby="deptHeading">
+            <div class="gd-section-header">
+                <h2 id="deptHeading"><i class="fa-solid fa-building-shield"></i> Department Overview</h2>
+                <span class="gd-section-sub">Municipal departments, responsibilities, and resolution progress</span>
+            </div>
+            <div class="gd-dept-grid" id="departmentsGrid">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="gd-footer">
+        <p>CivicLens &bull; Smart Civic Issue Management System &bull; Live Project Overview Dashboard</p>
+    </footer>
+
+    <!-- Complaint Detail Modal -->
+    <div id="gdDetailModal" class="cl-modal-overlay">
+        <div class="cl-modal" style="max-width:640px;" role="dialog" aria-modal="true">
+            <div class="cl-modal-header">
+                <h3><i class="fa-solid fa-file-lines"></i> <span id="gdModalTitle">Complaint Details</span></h3>
+                <button type="button" class="cl-modal-close" id="gdModalClose"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="cl-modal-body" id="gdModalBody"></div>
+            <div class="cl-modal-footer">
+                <button type="button" class="cl-btn cl-btn-secondary" id="gdModalDone">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/general-dashboard.js"></script>
+</body>
+
+</html>

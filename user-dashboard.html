@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CivicLens | Citizen Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet" href="css/common.css">
+
+<link rel="stylesheet" href="css/user-dashboard.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+<!-- Sidebar -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<img src="assets/logo.png.jpeg" alt="CivicLens Logo">
+
+</div>
+
+<ul class="menu">
+
+<li class="active">
+
+<a href="user-dashboard.html">
+
+<i class="fa-solid fa-house"></i>
+
+<span>Dashboard</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="my-complaints.html">
+
+<span>My Complaints</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="submit-complaint.html">
+
+<span>Submit Complaint</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="citizen-profile.html">
+
+<i class="fa-solid fa-user"></i>
+
+<span>Profile</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="general-dashboard.html">
+
+<i class="fa-solid fa-globe"></i>
+
+<span>Project Overview</span>
+
+</a>
+
+</li>
+
+<li class="logout-item">
+
+<a href="index.html">
+
+<i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+<span>Logout</span>
+
+</a>
+
+</li>
+
+</ul>
+
+</aside>
+
+
+<!-- Main Content -->
+
+<main class="main-content">
+
+
+<!-- Header -->
+
+<header class="top-header">
+
+<div class="header-left">
+
+<h1>Citizen Dashboard</h1>
+
+<p>Report civic issues and track their progress.</p>
+
+</div>
+
+</header>
+
+
+<!-- Welcome Banner -->
+
+<section class="welcome-banner">
+
+<div>
+
+<h2>Welcome to CivicLens!</h2>
+
+<p>
+
+Your voice matters. Report civic problems,
+track complaints and help build a better city.
+
+</p>
+
+</div>
+
+<div class="banner-icon">
+
+<i class="fa-solid fa-city"></i>
+
+</div>
+
+</section>
+
+
+<!-- Statistics -->
+
+<section class="dashboard-stats">
+
+<div class="stat-card">
+
+<i class="fa-solid fa-file-circle-exclamation"></i>
+
+<div>
+
+<h2 id="totalComplaints">0</h2>
+
+<p>Total Complaints</p>
+
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<i class="fa-solid fa-hourglass-half"></i>
+
+<div>
+
+<h2 id="pendingComplaints">0</h2>
+
+<p>Pending</p>
+
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<i class="fa-solid fa-spinner"></i>
+
+<div>
+
+<h2 id="inProgressComplaints">0</h2>
+
+<p>In Progress</p>
+
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<div>
+
+<h2 id="resolvedComplaints">0</h2>
+
+<p>Resolved</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- Quick Actions -->
+
+<section class="quick-actions">
+
+<a href="submit-complaint.html" class="quick-card">
+
+<i class="fa-solid fa-plus"></i>
+
+<h3>Submit Complaint</h3>
+
+<p>Report a new civic issue.</p>
+
+</a>
+
+
+<a href="my-complaints.html" class="quick-card">
+
+<i class="fa-solid fa-file-lines"></i>
+
+<h3>My Complaints</h3>
+
+<p>View and track your complaints.</p>
+
+</a>
+
+
+<a href="citizen-profile.html" class="quick-card">
+
+<i class="fa-solid fa-user"></i>
+
+<h3>My Profile</h3>
+
+<p>Manage your account information.</p>
+
+</a>
+
+</section>
+
+
+<!-- Recent Complaints -->
+
+<section class="dashboard-card user-recent-section">
+
+<div class="card-header">
+
+<h3>
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+My Recent Complaints
+
+</h3>
+
+</div>
+
+
+<div class="table-responsive">
+
+<table class="priority-table">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Category</th>
+
+<th>Location</th>
+
+<th>Date</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="recentComplaintsTable">
+
+<tr>
+
+<td colspan="5" class="text-center">
+
+No complaints submitted yet.
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- Notifications -->
+
+<section class="dashboard-card user-notifications">
+
+<div class="card-header">
+
+<h3>
+
+<i class="fa-solid fa-bell"></i>
+
+Notifications
+
+</h3>
+
+</div>
+
+
+<div id="notificationList">
+
+<div class="empty-message">
+
+No new notifications available.
+
+</div>
+
+</div>
+
+</section>
+
+
+</main>
+
+</div>
+
+
+<!-- JavaScript -->
+
+<script src="js/common.js"></script>
+
+<script src="js/user-dashboard.js"></script>
+
+</body>
+
+</html>

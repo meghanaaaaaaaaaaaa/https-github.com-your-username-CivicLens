@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CivicLens | Officer Dashboard</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet"
+href="css/common.css">
+
+<link rel="stylesheet"
+href="css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+<!-- ================================= -->
+<!-- Sidebar -->
+<!-- ================================= -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<img src="assets/logo.png.jpeg"
+alt="CivicLens Logo">
+
+</div>
+
+<ul class="menu">
+
+<li class="active">
+
+<a href="dashboard.html">
+
+<i class="fa-solid fa-house"></i>
+
+<span>Dashboard</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="complaints.html">
+
+<i class="fa-solid fa-file-circle-exclamation"></i>
+
+<span>Complaints</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="heatmap.html">
+
+<i class="fa-solid fa-map-location-dot"></i>
+
+<span>Heatmap</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="analytics.html">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<span>Analytics</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="profile.html">
+
+<i class="fa-solid fa-user"></i>
+
+<span>Profile</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="settings.html">
+
+<i class="fa-solid fa-gear"></i>
+
+<span>Settings</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="general-dashboard.html">
+
+<i class="fa-solid fa-globe"></i>
+
+<span>Project Overview</span>
+
+</a>
+
+</li>
+
+<li class="logout-item">
+
+<a href="index.html">
+
+<i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+<span>Logout</span>
+
+</a>
+
+</li>
+
+</ul>
+
+</aside>
+
+<!-- ================================= -->
+<!-- Main -->
+<!-- ================================= -->
+
+<main class="main-content">
+
+<header class="top-header">
+
+<div class="header-left">
+
+<h1>Officer Dashboard</h1>
+
+<p>
+
+Manage complaints and monitor city operations efficiently.
+
+</p>
+
+</div>
+
+</header>
+
+<!-- ================================= -->
+<!-- Welcome -->
+<!-- ================================= -->
+
+<section class="welcome-banner">
+
+<div>
+
+<h2>
+
+Officer Control Center
+
+</h2>
+
+<p>
+
+Welcome back! Monitor complaint progress,
+coordinate departments,
+review priority issues
+and keep your city running efficiently.
+
+</p>
+
+</div>
+
+<div class="banner-icon">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+</div>
+
+</section>
+
+<!-- ================================= -->
+<!-- Statistics -->
+<!-- ================================= -->
+
+<section class="dashboard-stats">
+
+<div class="stat-card">
+
+<i class="fa-solid fa-file-circle-exclamation"></i>
+
+<div>
+
+<h2 id="totalComplaints"></h2>
+
+<p>Total Complaints</p>
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<i class="fa-solid fa-hourglass-half"></i>
+
+<div>
+
+<h2 id="pendingComplaints"></h2>
+
+<p>Pending</p>
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<i class="fa-solid fa-spinner"></i>
+
+<div>
+
+<h2 id="inProgressComplaints"></h2>
+
+<p>In Progress</p>
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<div>
+
+<h2 id="resolvedComplaints"></h2>
+
+<p>Resolved</p>
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<i class="fa-solid fa-triangle-exclamation"></i>
+
+<div>
+
+<h2 id="highPriorityComplaints"></h2>
+
+<p>High Priority</p>
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<i class="fa-solid fa-building"></i>
+
+<div>
+
+<h2 id="activeDepartments"></h2>
+
+<p>Departments Active</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================================= -->
+<!-- Quick Actions -->
+<!-- ================================= -->
+
+<section class="quick-actions">
+
+<a href="complaints.html" class="quick-card">
+
+<i class="fa-solid fa-file-circle-exclamation"></i>
+
+<h3>Complaints</h3>
+
+<p>View, assign and manage complaints.</p>
+
+</a>
+
+<a href="heatmap.html" class="quick-card">
+
+<i class="fa-solid fa-map-location-dot"></i>
+
+<h3>Heatmap</h3>
+
+<p>Monitor complaint hotspot locations.</p>
+
+</a>
+
+<a href="analytics.html" class="quick-card">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h3>Analytics</h3>
+
+<p>View complaint insights and trends.</p>
+
+</a>
+
+<a href="#" class="quick-card" id="generateReportBtn">
+
+<i class="fa-solid fa-file-pdf"></i>
+
+<h3>Generate Report</h3>
+
+<p>Export daily and monthly reports.</p>
+
+</a>
+
+</section>
+<!-- ================================= -->
+<!-- Officer Activity & Today's Summary -->
+<!-- ================================= -->
+
+<section class="dashboard-grid">
+
+    <!-- Officer Activity -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                Officer Activity
+
+            </h3>
+
+        </div>
+
+        <div class="activity-list" id="activityList">
+
+            <!-- Backend will insert activities here -->
+
+            <div class="empty-message">
+
+                No recent activity available.
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Today's Summary -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-calendar-day"></i>
+
+                Today's Summary
+
+            </h3>
+
+        </div>
+
+        <div class="summary-list">
+
+            <div class="summary-item">
+
+                <span>New Complaints</span>
+
+                <strong id="todayNewComplaints"></strong>
+
+            </div>
+
+            <div class="summary-item">
+
+                <span>Assigned</span>
+
+                <strong id="todayAssigned"></strong>
+
+            </div>
+
+            <div class="summary-item">
+
+                <span>Resolved</span>
+
+                <strong id="todayResolved"></strong>
+
+            </div>
+
+            <div class="summary-item">
+
+                <span>Escalated</span>
+
+                <strong id="todayEscalated"></strong>
+
+            </div>
+
+            <div class="summary-item">
+
+                <span>Departments Active</span>
+
+                <strong id="todayDepartments"></strong>
+
+            </div>
+
+            <div class="summary-item">
+
+                <span>Response Rate</span>
+
+                <strong id="responseRate"></strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+<!-- Department Status -->
+<!-- ================================= -->
+
+<section class="department-section">
+
+    <div class="card-header">
+
+        <h3>
+
+            <i class="fa-solid fa-building"></i>
+
+            Department Status
+
+        </h3>
+
+    </div>
+
+    <div class="department-grid" id="departmentGrid">
+
+        <!-- Backend will generate department cards -->
+
+        <div class="empty-message">
+
+            No department data available.
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================================= -->
+<!-- High Priority Complaints -->
+<!-- ================================= -->
+
+<section class="dashboard-bottom">
+
+    <!-- High Priority Complaints -->
+
+    <div class="dashboard-card large-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                High Priority Complaints
+
+            </h3>
+
+        </div>
+
+        <div class="table-container">
+        <table class="priority-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Category</th>
+
+                    <th>Area</th>
+
+                    <th>Department</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="priorityComplaintsTable">
+
+                <!-- Backend will insert complaint rows here -->
+
+                <tr>
+
+                    <td colspan="5" class="text-center">
+
+                        No high priority complaints available.
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+        </div>
+
+    <div class="dashboard-card ai-box">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-robot"></i>
+
+                AI Recommendations
+
+            </h3>
+
+        </div>
+
+        <div id="aiRecommendations">
+
+            <!-- Backend will insert AI recommendations -->
+
+            <div class="empty-message">
+
+                No AI recommendations available.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+</div>
+
+<!-- ================================= -->
+<!-- JavaScript -->
+<!-- ================================= -->
+
+<script src="js/common.js"></script>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

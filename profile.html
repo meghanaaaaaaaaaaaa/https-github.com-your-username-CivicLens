@@ -1,0 +1,453 @@
+<!-- ========================================= -->
+<!-- profile.html -->
+<!-- PART 1 -->
+<!-- ========================================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>CivicLens | Officer Profile</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Common CSS -->
+
+    <link rel="stylesheet"
+        href="css/common.css">
+
+    <!-- Profile CSS -->
+
+    <link rel="stylesheet"
+        href="css/profile.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- ================================= -->
+        <!-- Sidebar -->
+        <!-- ================================= -->
+
+        <aside class="sidebar">
+
+         <div class="logo">
+
+            <img src="assets/logo.png.jpeg"
+                 alt="CivicLens Logo">
+
+
+        </div>
+
+            <ul class="menu">
+
+                <li>
+
+                    <a href="dashboard.html">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        <span>Dashboard</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="complaints.html">
+
+                        <i class="fa-solid fa-file-circle-exclamation"></i>
+
+                        <span>Complaints</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="heatmap.html">
+
+                        <i class="fa-solid fa-map-location-dot"></i>
+
+                        <span>Heatmap</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="analytics.html">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        <span>Analytics</span>
+
+                    </a>
+
+                </li>
+
+                <li class="active">
+
+                    <a href="profile.html">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <span>Profile</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="settings.html">
+
+                        <i class="fa-solid fa-gear"></i>
+
+                        <span>Settings</span>
+
+                    </a>
+
+                </li>
+
+                <li class="logout-item">
+
+                    <a href="index.html">
+
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                        <span>Logout</span>
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <!-- ================================= -->
+        <!-- Main Content -->
+        <!-- ================================= -->
+
+        <main class="main-content">
+
+            <!-- ============================= -->
+            <!-- Header -->
+            <!-- ============================= -->
+
+            <header class="top-header">
+
+                <div class="header-left">
+
+                    <h1>Officer Profile</h1>
+
+                    <p>
+
+                        View and manage your personal,
+                        department and account information.
+
+                    </p>
+
+                </div>
+
+                
+
+            </header>
+
+            <!-- ============================= -->
+            <!-- Banner -->
+            <!-- ============================= -->
+
+            <section class="welcome-banner">
+
+                <div>
+
+                    <h2>Officer Profile Information</h2>
+
+                    <p>
+
+                        View personal information,
+                        account details,
+                        department information
+                        and CivicLens profile.
+
+                    </p>
+
+                </div>
+
+                <div class="banner-icon">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                </div>
+
+            </section>
+
+            <!-- ============================= -->
+            <!-- Profile Content -->
+            <!-- ============================= -->
+
+            <section class="profile-details">
+
+                <!-- Personal Information -->
+
+                <div class="info-card">
+
+                    <h3>
+
+                        <i class="fa-solid fa-id-card"></i>
+
+                        Personal Information
+
+                    </h3>
+
+                    <div class="info-grid">
+
+                        <div class="info-item">
+
+                            <label>Officer Name</label>
+
+                            <p id="offName">Ravi Kumar</p>
+
+                        </div>
+
+                        <div class="info-item">
+
+                            <label>Email</label>
+
+                            <p id="offEmail">ravikumar@civiclens.gov.in</p>
+
+                        </div>
+
+                        <div class="info-item">
+
+                            <label>Phone Number</label>
+
+                            <p id="offPhone">+91 9876543210</p>
+
+                        </div>
+
+                        <div class="info-item">
+
+                            <label>Gender</label>
+
+                            <p id="offGender">Male</p>
+
+                        </div>
+
+                        <div class="info-item">
+
+                            <label>City</label>
+
+                            <p id="offCity">Hyderabad</p>
+
+                        </div>
+
+                        <div class="info-item">
+
+                            <label>State</label>
+
+                            <p id="offState">Telangana</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Continue in Part 2 -->
+                 <!-- ============================= -->
+                <!-- Account Information -->
+                <!-- ============================= -->
+
+                <div class="info-card">
+
+                    <h3>
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                        Account Information
+
+                    </h3>
+
+                    <div class="info-grid">
+
+                        <div class="info-item">
+
+                            <label>Officer ID</label>
+
+                            <p id="offId">CL-OF-1024</p>
+
+                        </div>
+
+                        <div class="info-item">
+
+                            <label>Department</label>
+
+                            <p id="offDept">Roads &amp; Infrastructure</p>
+
+                        </div>
+
+                        <div class="info-item">
+
+                            <label>Designation</label>
+
+                            <p id="offDesignation">Senior Civic Officer</p>
+
+                        </div>
+
+                        <div class="info-item">
+
+                            <label>Office</label>
+
+                            <p id="offOffice">GHMC Headquarters</p>
+
+                        </div>
+
+                        <div class="info-item">
+
+                            <label>Experience</label>
+
+                            <p id="offExperience">8 Years</p>
+
+                        </div>
+
+                        <div class="info-item">
+
+                            <label>Status</label>
+
+                            <p class="active-status" id="offStatus">
+
+                                Active
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ============================= -->
+                <!-- Performance -->
+                <!-- ============================= -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <i class="fa-solid fa-file-circle-check"></i>
+
+                        <h2 id="offResolvedCount">0</h2>
+
+                        <p>Complaints Resolved</p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <i class="fa-solid fa-hourglass-half"></i>
+
+                        <h2 id="offPendingCount">0</h2>
+
+                        <p>Pending Cases</p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                        <h2 id="offResponseRate">0%</h2>
+
+                        <p>Response Rate</p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <h2 id="offTotalHandled">0</h2>
+
+                        <p>Total Cases Managed</p>
+
+                    </div>
+
+                </div>
+
+                <!-- ============================= -->
+                <!-- Action Buttons -->
+                <!-- ============================= -->
+
+                <div class="profile-actions">
+
+                    <button class="edit-btn">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Edit Profile
+
+                    </button>
+
+                    <button class="password-btn">
+
+                        <i class="fa-solid fa-key"></i>
+
+                        Change Password
+
+                    </button>
+
+                    <button class="logout-btn">
+
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                        Logout
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- ============================= -->
+    <!-- Notification Panel -->
+    <!-- ============================= -->
+
+
+
+<!-- Scripts -->
+
+    <script src="js/common.js"></script>
+    <script src="js/profile.js"></script>
+
+</body>
+
+</html>

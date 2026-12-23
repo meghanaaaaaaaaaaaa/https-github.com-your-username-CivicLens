@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CivicLens | Complaints</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="css/common.css">
+
+    <link rel="stylesheet"
+          href="css/complaints.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <img src="assets/logo.png.jpeg"
+                 alt="CivicLens Logo">
+
+        </div>
+
+        <ul class="menu">
+
+            <li>
+
+                <a href="dashboard.html">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+            </li>
+
+            <li class="active">
+
+                <a href="complaints.html">
+
+                    <i class="fa-solid fa-file-circle-exclamation"></i>
+
+                    <span>Complaints</span>
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="heatmap.html">
+
+                    <i class="fa-solid fa-map-location-dot"></i>
+
+                    <span>Heatmap</span>
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="analytics.html">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <span>Analytics</span>
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="profile.html">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span>Profile</span>
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="settings.html">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    <span>Settings</span>
+
+                </a>
+
+            </li>
+
+            <li class="logout-item">
+
+                <a href="index.html">
+
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                    <span>Logout</span>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <h1>Registered Civic Complaints</h1>
+
+                <p>
+
+                    Browse and manage all civic complaints submitted by citizens.
+
+                </p>
+
+            </div>
+
+        </header>
+
+        <!-- Banner -->
+
+        <section class="welcome-banner">
+
+            <div>
+
+                <h2>
+
+                    Citizen Complaint Management
+
+                </h2>
+
+                <p>
+
+                    View, monitor and track all complaints across Hyderabad.
+                    Filter complaints by category, area, priority and status
+                    for quick access.
+
+                </p>
+
+            </div>
+
+            <div class="banner-icon">
+
+                <i class="fa-solid fa-folder-open"></i>
+
+            </div>
+
+        </section>
+
+        <!-- Statistics -->
+
+        <section class="complaint-stats">
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-file-circle-exclamation"></i>
+
+                <div>
+
+                    <h2 id="totalComplaints"></h2>
+
+                    <p>Total Complaints</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <div>
+
+                    <h2 id="pendingComplaints"></h2>
+
+                    <p>Pending</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-spinner"></i>
+
+                <div>
+
+                    <h2 id="inProgressComplaints"></h2>
+
+                    <p>In Progress</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <div>
+
+                    <h2 id="resolvedComplaints"></h2>
+
+                    <p>Resolved</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                <div>
+
+                    <h2 id="highPriorityComplaints"></h2>
+
+                    <p>High Priority</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-copy"></i>
+
+                <div>
+
+                    <h2 id="duplicateReports"></h2>
+
+                    <p>Duplicate Reports</p>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ================================= -->
+<!-- Filters -->
+<!-- ================================= -->
+
+<section class="filter-card">
+
+    <div class="filter-group">
+
+        <label>Search</label>
+
+        <input
+            type="text"
+            id="searchComplaint"
+            placeholder="Search complaint...">
+
+    </div>
+
+    <div class="filter-group">
+
+        <label>Category</label>
+
+        <select id="categoryFilter">
+
+            <option>All Categories</option>
+            <option>Road Damage</option>
+            <option>Garbage</option>
+            <option>Water Supply</option>
+            <option>Drainage</option>
+            <option>Street Light</option>
+            <option>Electricity</option>
+            <option>Traffic</option>
+            <option>Sewage</option>
+
+        </select>
+
+    </div>
+
+    <div class="filter-group">
+
+        <label>Location</label>
+
+        <select id="locationFilter">
+
+            <option value="all">All Locations</option>
+
+        </select>
+
+    </div>
+
+    <div class="filter-group">
+
+        <label>Priority</label>
+
+        <select id="priorityFilter">
+
+            <option>All</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+
+        </select>
+
+    </div>
+
+    <div class="filter-group">
+
+        <label>Status</label>
+
+        <select id="statusFilter">
+
+            <option>All</option>
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+            <option>Rejected</option>
+
+        </select>
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+<!-- Quick Actions -->
+<!-- ================================= -->
+
+<section class="quick-actions">
+
+    <button id="refreshBtn">
+
+        <i class="fa-solid fa-rotate-right"></i>
+
+        Refresh
+
+    </button>
+
+    <button id="exportCSV">
+
+        <i class="fa-solid fa-file-csv"></i>
+
+        Export CSV
+
+    </button>
+
+    <button id="exportPDF">
+
+        <i class="fa-solid fa-file-pdf"></i>
+
+        Export PDF
+
+    </button>
+
+    <button id="printPage">
+
+        <i class="fa-solid fa-print"></i>
+
+        Print
+
+    </button>
+
+    <button id="resetFilters">
+
+        <i class="fa-solid fa-filter-circle-xmark"></i>
+
+        Reset Filters
+
+    </button>
+
+</section>
+
+<!-- ================================= -->
+<!-- Complaint List -->
+<!-- ================================= -->
+
+<section
+    class="complaints-section"
+    id="complaintsContainer">
+
+    <div class="empty-message">
+
+        No complaints available.
+
+    </div>
+
+</section>
+<!-- ================================= -->
+<!-- Pagination -->
+<!-- ================================= -->
+
+<section class="pagination-section">
+
+    <button class="page-btn" id="previousPage">
+
+        <i class="fa-solid fa-angle-left"></i>
+
+        Previous
+
+    </button>
+
+    <div id="paginationNumbers">
+
+        <!-- Pagination numbers will be generated by backend/JS -->
+
+    </div>
+
+    <button class="page-btn" id="nextPage">
+
+        Next
+
+        <i class="fa-solid fa-angle-right"></i>
+
+    </button>
+
+</section>
+
+    </main>
+
+</div>
+
+<!-- ================================= -->
+<!-- JavaScript -->
+<!-- ================================= -->
+
+<script src="js/common.js"></script>
+
+<script src="js/complaints.js"></script>
+
+</body>
+
+</html>

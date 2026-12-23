@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>CivicLens | Settings</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Common CSS -->
+
+    <link rel="stylesheet"
+        href="css/common.css">
+
+    <!-- Settings CSS -->
+
+    <link rel="stylesheet"
+        href="css/settings.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- ========================= -->
+        <!-- Sidebar -->
+        <!-- ========================= -->
+
+        <aside class="sidebar">
+
+          <div class="logo">
+
+            <img src="assets/logo.png.jpeg"
+                 alt="CivicLens Logo">
+
+
+        </div>
+
+            <ul class="menu">
+
+                <li>
+
+                    <a href="dashboard.html">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        <span>Dashboard</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="complaints.html">
+
+                        <i class="fa-solid fa-file-circle-exclamation"></i>
+
+                        <span>Complaints</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="heatmap.html">
+
+                        <i class="fa-solid fa-map-location-dot"></i>
+
+                        <span>Heatmap</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="analytics.html">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        <span>Analytics</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="profile.html">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <span>Profile</span>
+
+                    </a>
+
+                </li>
+
+                <li class="active">
+
+                    <a href="settings.html">
+
+                        <i class="fa-solid fa-gear"></i>
+
+                        <span>Settings</span>
+
+                    </a>
+
+                </li>
+
+                <li class="logout-item">
+
+                    <a href="index.html">
+
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                        <span>Logout</span>
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <!-- ========================= -->
+        <!-- Main Content -->
+        <!-- ========================= -->
+
+        <main class="main-content">
+
+            <!-- Header -->
+
+            <header class="top-header">
+
+                <div class="header-left">
+
+                    <h1>Settings</h1>
+
+                    <p>
+
+                        Manage your account preferences
+                        and notification settings.
+
+                    </p>
+
+                </div>
+
+            
+
+            </header>
+
+            <!-- Welcome Banner -->
+
+            <section class="welcome-banner">
+
+                <div>
+
+                    <h2>Application Settings</h2>
+
+                    <p>
+
+                        Update your account information,
+                        security preferences and notification options.
+
+                    </p>
+
+                </div>
+
+                <div class="banner-icon">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                </div>
+
+            </section>
+
+            <!-- ========================= -->
+            <!-- Settings Grid -->
+            <!-- ========================= -->
+
+            <section class="settings-grid">
+
+                <!-- Account -->
+
+                <div class="settings-card">
+
+                    <h3>
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Account Settings <small style="font-size:12px;font-weight:500;color:var(--text-light);">(Saved to Database)</small>
+
+                    </h3>
+
+                    <div class="form-group">
+
+                        <label for="setOfficerName">Officer Name</label>
+
+                        <input
+                            type="text"
+                            id="setOfficerName"
+                            value="Ravi Kumar">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="setEmail">Email</label>
+
+                        <input
+                            type="email"
+                            id="setEmail"
+                            value="ravikumar@civiclens.gov.in">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="setPhone">Phone Number</label>
+
+                        <input
+                            type="text"
+                            id="setPhone"
+                            value="+91 9876543210">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="setDepartment">Department</label>
+
+                        <select id="setDepartment">
+                            <option value="Roads &amp; Infrastructure">Roads &amp; Infrastructure</option>
+                            <option value="Sanitation">Sanitation</option>
+                            <option value="Water Supply">Water Supply</option>
+                            <option value="Drainage">Drainage</option>
+                            <option value="Electricity">Electricity</option>
+                            <option value="Traffic Management">Traffic Management</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- Security -->
+
+                <div class="settings-card">
+
+                    <h3>
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        Security
+
+                    </h3>
+
+                    <div class="setting-row">
+
+                        <span>Two-Factor Authentication <small style="display:block;font-size:11px;color:var(--text-light);">Not implemented on backend</small></span>
+
+                        <label class="switch" title="Two-Factor Authentication is not implemented">
+
+                            <input
+                                type="checkbox"
+                                id="setTwoFactor"
+                                disabled>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                    <div class="setting-row">
+
+                        <span>Remember Login <small style="display:block;font-size:11px;color:var(--text-light);">Browser preference</small></span>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="setRememberLogin"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                    <button type="button" class="change-password" id="settingsChangePassword">
+
+                        <i class="fa-solid fa-key"></i>
+
+                        Change Password
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Continue in Part 2 -->
+             <!-- ========================= -->
+            <!-- Notifications & Preferences -->
+            <!-- ========================= -->
+
+            <section class="settings-grid">
+
+                <!-- Notification Settings -->
+
+                <div class="settings-card">
+
+                    <h3>
+
+                        <i class="fa-solid fa-bell"></i>
+
+                        Notification Settings <small style="font-size:12px;font-weight:500;color:var(--text-light);">(Browser Preferences)</small>
+
+                    </h3>
+
+                    <div class="setting-row">
+
+                        <span>Complaint Alerts <small style="display:block;font-size:11px;color:var(--text-light);">Browser preference</small></span>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="setComplaintAlerts"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                    <div class="setting-row">
+
+                        <span>Officer Email Notifications <small style="display:block;font-size:11px;color:var(--text-light);">Not implemented (citizen emails only)</small></span>
+
+                        <label class="switch" title="Officer email notifications are not implemented">
+
+                            <input
+                                type="checkbox"
+                                id="setEmailNotifs"
+                                disabled>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                    <div class="setting-row">
+
+                        <span>Sound Notifications <small style="display:block;font-size:11px;color:var(--text-light);">Browser preference</small></span>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="setSoundNotifs">
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- Preferences -->
+
+                <div class="settings-card">
+
+                    <h3>
+
+                        <i class="fa-solid fa-sliders"></i>
+
+                        Preferences <small style="font-size:12px;font-weight:500;color:var(--text-light);">(Browser Preferences)</small>
+
+                    </h3>
+
+                    <div class="form-group">
+
+                        <label for="setLanguage">Language <small style="font-weight:400;color:var(--text-light);">(English only — translation not implemented)</small></label>
+
+                        <select id="setLanguage" disabled>
+
+                            <option value="English">English</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="setting-row">
+
+                        <span>Dark Mode <small style="display:block;font-size:11px;color:var(--text-light);">Browser preference</small></span>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="setDarkMode">
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========================= -->
+            <!-- Action Buttons -->
+            <!-- ========================= -->
+
+            <section class="settings-actions">
+
+                <button class="save-btn">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Changes
+
+                </button>
+
+                <button class="reset-btn">
+
+                    <i class="fa-solid fa-rotate-left"></i>
+
+                    Reset
+
+                </button>
+
+                <button class="logout-btn">
+
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                    Logout
+
+                </button>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Notification Panel -->
+    <!-- ========================= -->
+
+
+    <!-- Scripts -->
+
+    <script src="js/common.js"></script>
+
+
+    <script src="js/settings.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,966 @@
+/* ==========================================
+   HEATMAP.CSS
+   PART 1
+   ========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f4f7fc;
+    color:#1e293b;
+}
+
+/* ==========================================
+   Dashboard Layout
+   ========================================== */
+
+.dashboard-container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ==========================================
+   Sidebar
+   (Keep same style as dashboard)
+   ========================================== */
+
+.sidebar{
+    width:260px;
+    background:linear-gradient(180deg,#0d47a1,#1565c0);
+    color:#fff;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    display:flex;
+    flex-direction:column;
+    padding:28px 22px;
+    overflow-y:auto;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:45px;
+}
+
+.logo i{
+    font-size:28px;
+}
+
+.logo h2{
+    font-size:25px;
+    font-weight:700;
+    letter-spacing:.5px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:12px;
+}
+
+.menu li a{
+    text-decoration:none;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:14px 18px;
+    border-radius:14px;
+    transition:.3s;
+    font-weight:500;
+}
+
+.menu li a:hover{
+    background:rgba(255,255,255,.18);
+}
+
+.menu li.active a{
+    background:#ffffff;
+    color:#1565c0;
+    font-weight:600;
+}
+
+.menu li i{
+    width:22px;
+    text-align:center;
+    font-size:18px;
+}
+
+/* ==========================================
+   Main Content
+   ========================================== */
+
+.main-content{
+    margin-left:260px;
+    width:calc(100% - 260px);
+    padding:30px;
+}
+
+/* ==========================================
+   Header
+   ========================================== */
+
+.top-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:28px;
+}
+
+.header-left h1{
+    font-size:32px;
+    font-weight:700;
+    color:#0f172a;
+}
+
+.header-left p{
+    margin-top:6px;
+    color:#64748b;
+    font-size:15px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+/* ==========================================
+   Notification Button
+   ========================================== */
+
+.notification-btn{
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    cursor:pointer;
+    position:relative;
+    transition:.3s;
+}
+
+.notification-btn:hover{
+    transform:translateY(-2px);
+}
+
+.notification-btn i{
+    font-size:20px;
+    color:#1565c0;
+}
+
+.badge{
+    position:absolute;
+    top:8px;
+    right:8px;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#ef4444;
+    color:#fff;
+    font-size:11px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:600;
+}
+
+/* ==========================================
+   Profile Dropdown
+   ========================================== */
+
+.profile-dropdown{
+    position:relative;
+}
+
+#profileBtn{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:18px;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+#profileBtn img{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+#profileBtn h4{
+    font-size:15px;
+    color:#0f172a;
+    font-weight:600;
+}
+
+#profileBtn small{
+    color:#64748b;
+    font-size:12px;
+}
+
+#profileBtn i:last-child{
+    color:#64748b;
+}
+
+.dropdown-menu{
+    position:absolute;
+    right:0;
+    top:75px;
+    width:220px;
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 18px 40px rgba(0,0,0,.12);
+    display:none;
+    z-index:999;
+}
+
+.dropdown-menu.show{
+    display:block;
+}
+
+.dropdown-menu a{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:15px 18px;
+    color:#334155;
+    text-decoration:none;
+    transition:.3s;
+    font-size:15px;
+}
+
+.dropdown-menu a:hover{
+    background:#f1f5f9;
+}
+
+.dropdown-menu i{
+    color:#1565c0;
+    width:18px;
+}
+
+/* ==========================================
+   Welcome Banner
+   ========================================== */
+
+.welcome-banner{
+    background:linear-gradient(135deg,#1976d2,#42a5f5);
+    border-radius:22px;
+    padding:32px;
+    color:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.welcome-banner h2{
+    font-size:31px;
+    margin-bottom:10px;
+    font-weight:700;
+}
+
+.welcome-banner p{
+    max-width:650px;
+    line-height:1.7;
+    opacity:.95;
+}
+
+.banner-icon{
+    width:95px;
+    height:95px;
+    background:rgba(255,255,255,.18);
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.banner-icon i{
+    font-size:42px;
+}
+/* ==========================================
+   HEATMAP.CSS
+   PART 2
+   ========================================== */
+
+/* ==========================================
+   KPI Statistics
+   ========================================== */
+
+.heatmap-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+    margin-bottom:28px;
+}
+
+.stat-card{
+    background:#fff;
+    border-radius:20px;
+    padding:24px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    box-shadow:0 12px 28px rgba(15,23,42,.08);
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.stat-card i{
+    width:70px;
+    height:70px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    color:#1565c0;
+    background:#e8f1ff;
+}
+
+.stat-card h2{
+    font-size:30px;
+    color:#0f172a;
+    font-weight:700;
+}
+
+.stat-card p{
+    margin-top:4px;
+    color:#64748b;
+    font-size:15px;
+}
+
+/* ==========================================
+   Filter Section
+   ========================================== */
+
+.filter-card{
+    background:#fff;
+    border-radius:20px;
+    padding:25px;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:18px;
+    align-items:end;
+    margin-bottom:30px;
+    box-shadow:0 12px 30px rgba(15,23,42,.08);
+}
+
+.filter-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.filter-group label{
+    font-size:14px;
+    margin-bottom:8px;
+    color:#334155;
+    font-weight:600;
+}
+
+.filter-group select,
+.filter-group input{
+    width:100%;
+    padding:13px 15px;
+    border:1px solid #dbe4ef;
+    border-radius:12px;
+    font-size:14px;
+    font-family:'Poppins',sans-serif;
+    outline:none;
+    transition:.3s;
+    background:#fff;
+}
+
+.filter-group select:focus,
+.filter-group input:focus{
+    border-color:#1976d2;
+}
+
+.filter-actions-group{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+#applyFilters,
+#resetFilters{
+    height:50px;
+    border:none;
+    border-radius:12px;
+    color:#fff;
+    cursor:pointer;
+    font-weight:600;
+    font-size:14px;
+    padding:0 16px;
+    transition:.3s;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    flex:1;
+}
+
+#applyFilters{
+    background:#1976d2;
+}
+
+#applyFilters:hover{
+    background:#1259b2;
+}
+
+#resetFilters{
+    background:#64748b;
+}
+
+#resetFilters:hover{
+    background:#475569;
+}
+
+/* ==========================================
+   Map + Insights Layout
+   ========================================== */
+
+.heatmap-grid{
+    display:grid;
+    grid-template-columns:2.2fr 1fr;
+    gap:25px;
+    margin-bottom:30px;
+}
+
+.map-card,
+.insight-panel,
+.table-card,
+.legend-card,
+.insight-box{
+    background:#fff;
+    border-radius:22px;
+    box-shadow:0 12px 30px rgba(15,23,42,.08);
+}
+
+/* ==========================================
+   Common Card Header
+   ========================================== */
+
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 24px;
+    border-bottom:1px solid #edf2f7;
+}
+
+.card-header h3{
+    font-size:20px;
+    color:#0f172a;
+    font-weight:700;
+}
+
+.card-header p{
+    margin-top:5px;
+    font-size:14px;
+    color:#64748b;
+}
+
+.card-header i{
+    color:#1976d2;
+    margin-right:8px;
+}
+
+/* ==========================================
+   Map
+   ========================================== */
+
+#heatmap{
+    width:100%;
+    height:620px;
+    border-radius:0 0 22px 22px;
+}
+
+.fullscreen-btn{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:12px;
+    background:#1976d2;
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.fullscreen-btn:hover{
+    background:#1259b2;
+}
+
+/* ==========================================
+   AI Insight Panel
+   ========================================== */
+
+.insight-panel{
+    padding-bottom:20px;
+}
+
+.insight-card{
+    display:flex;
+    gap:15px;
+    margin:18px 20px;
+    padding:18px;
+    border-radius:16px;
+}
+
+.insight-card i{
+    font-size:24px;
+    margin-top:2px;
+}
+
+.insight-card h4{
+    font-size:16px;
+    margin-bottom:6px;
+    color:#0f172a;
+}
+
+.insight-card p{
+    font-size:14px;
+    line-height:1.6;
+    color:#475569;
+}
+
+.insight-card.high{
+    background:#fff3f2;
+}
+
+.insight-card.high i{
+    color:#ef4444;
+}
+
+.insight-card.warning{
+    background:#fff8e7;
+}
+
+.insight-card.warning i{
+    color:#f59e0b;
+}
+
+.insight-card.success{
+    background:#edfdf3;
+}
+
+.insight-card.success i{
+    color:#16a34a;
+}
+
+/* ==========================================
+   AI Prediction
+   ========================================== */
+
+.prediction-box{
+    margin:20px;
+    padding:22px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#1565c0,#42a5f5);
+    color:#fff;
+}
+
+.prediction-box h4{
+    margin-bottom:12px;
+    font-size:18px;
+}
+
+.prediction-box p{
+    line-height:1.7;
+    font-size:14px;
+}
+
+.prediction-box strong{
+    color:#ffe082;
+}
+/* ==========================================
+   HEATMAP.CSS
+   PART 3
+   ========================================== */
+
+/* ==========================================
+   Bottom Dashboard
+   ========================================== */
+
+.bottom-dashboard{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+    margin-bottom:30px;
+}
+
+/* ==========================================
+   Table Card
+   ========================================== */
+
+.table-card{
+    overflow:hidden;
+}
+
+.table-card table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.table-card thead{
+    background:#f8fafc;
+}
+
+.table-card th{
+    padding:18px;
+    text-align:left;
+    font-size:14px;
+    color:#475569;
+    font-weight:600;
+}
+
+.table-card td{
+    padding:18px;
+    border-top:1px solid #edf2f7;
+    color:#334155;
+    font-size:14px;
+}
+
+.table-card tbody tr{
+    transition:.3s;
+}
+
+.table-card tbody tr:hover{
+    background:#f8fbff;
+}
+
+/* ==========================================
+   Priority Badge
+   ========================================== */
+
+.priority{
+    display:inline-block;
+    padding:6px 14px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.priority.high{
+    background:#fee2e2;
+    color:#dc2626;
+}
+
+.priority.medium{
+    background:#fef3c7;
+    color:#d97706;
+}
+
+.priority.low{
+    background:#dcfce7;
+    color:#15803d;
+}
+
+/* ==========================================
+   Legend Card
+   ========================================== */
+
+.legend-card{
+    padding-bottom:22px;
+}
+
+.legend-list{
+    padding:20px 25px;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+    color:#475569;
+    font-size:15px;
+}
+
+.legend-color{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+}
+
+.legend-color.red{
+    background:#ff0000;
+}
+
+.legend-color.orange{
+    background:#ff7a00;
+}
+
+.legend-color.yellow{
+    background:#ffd500;
+}
+
+.legend-color.green{
+    background:#30c94d;
+}
+
+.legend-color.blue{
+    background:#1976d2;
+}
+
+.map-note{
+    margin:0 22px;
+    padding:18px;
+    border-radius:16px;
+    background:#eef6ff;
+    color:#334155;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.map-note i{
+    color:#1976d2;
+    margin-right:8px;
+}
+
+/* ==========================================
+   Bottom Insights
+   ========================================== */
+
+.bottom-insights{
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:25px;
+}
+
+.insight-box{
+    overflow:hidden;
+}
+
+.recommendation-list{
+    list-style:none;
+    padding:25px;
+}
+
+.recommendation-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    margin-bottom:18px;
+    line-height:1.7;
+    color:#334155;
+}
+
+.recommendation-list i{
+    color:#16a34a;
+    margin-top:4px;
+}
+
+/* ==========================================
+   Summary Grid
+   ========================================== */
+
+.summary-grid{
+    padding:25px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.summary-item{
+    background:#f8fbff;
+    border-radius:18px;
+    padding:22px;
+    text-align:center;
+}
+
+.summary-item h2{
+    color:#1976d2;
+    font-size:34px;
+    margin-bottom:8px;
+}
+
+.summary-item p{
+    color:#64748b;
+    font-size:14px;
+}
+
+/* ==========================================
+   Notification Panel
+   ========================================== */
+
+.notification-panel{
+    position:fixed;
+    top:0;
+    right:-420px;
+    width:390px;
+    height:100vh;
+    background:#fff;
+    box-shadow:-15px 0 40px rgba(0,0,0,.12);
+    transition:.35s;
+    z-index:2000;
+    display:flex;
+    flex-direction:column;
+}
+
+.notification-panel.show{
+    right:0;
+}
+
+.notification-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px;
+    border-bottom:1px solid #edf2f7;
+}
+
+.notification-header h3{
+    font-size:20px;
+}
+
+.notification-header button{
+    width:40px;
+    height:40px;
+    border:none;
+    border-radius:10px;
+    background:#eef4ff;
+    cursor:pointer;
+}
+
+.notification-list{
+    padding:18px;
+    overflow-y:auto;
+}
+
+.notification-item{
+    display:flex;
+    gap:15px;
+    padding:18px;
+    border-radius:16px;
+    margin-bottom:15px;
+    background:#f8fbff;
+}
+
+.notification-item i{
+    color:#1976d2;
+    font-size:20px;
+    margin-top:5px;
+}
+
+.notification-item h4{
+    margin-bottom:5px;
+    font-size:15px;
+}
+
+.notification-item p{
+    font-size:14px;
+    color:#64748b;
+    line-height:1.6;
+}
+
+.notification-item small{
+    display:block;
+    margin-top:8px;
+    color:#94a3b8;
+}
+
+/* ==========================================
+   Responsive
+   ========================================== */
+
+@media(max-width:1200px){
+
+    .heatmap-grid,
+    .bottom-dashboard,
+    .bottom-insights{
+        grid-template-columns:1fr;
+    }
+
+    .heatmap-stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .filter-card{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:992px){
+
+    .sidebar{
+        width:90px;
+    }
+
+    .sidebar .logo h2,
+    .sidebar .menu span{
+        display:none;
+    }
+
+    .main-content{
+        margin-left:90px;
+        width:calc(100% - 90px);
+    }
+
+}
+
+@media(max-width:768px){
+
+    .main-content{
+        margin-left:0;
+        width:100%;
+        padding:20px;
+    }
+
+    .sidebar{
+        display:none;
+    }
+
+    .top-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:18px;
+    }
+
+    .welcome-banner{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .heatmap-stats,
+    .summary-grid,
+    .filter-card{
+        grid-template-columns:1fr;
+    }
+
+    #heatmap{
+        height:450px;
+    }
+
+    .notification-panel{
+        width:100%;
+    }
+
+}
